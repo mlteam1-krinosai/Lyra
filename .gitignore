@@ -1,0 +1,18 @@
+node_modules
+.venv
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Test / coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environment overrides (keep an example committed instead)
+.env
+.env.local

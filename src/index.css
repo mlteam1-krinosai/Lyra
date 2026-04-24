@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* True North Design System
+   All colors in HSL format for Tailwind compatibility
+*/
+
+@layer base {
+  :root {
+    /* Main background - white */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 12%;
+
+    /* Cards and content areas - White */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+
+    /* Lyra Teal - Primary actions */
+    --primary: 179 66% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light Slate - Secondary/input backgrounds */
+    --secondary: 207 20% 84%;
+    --secondary-foreground: 0 0% 12%;
+
+    /* Muted states */
+    --muted: 207 20% 84%;
+    --muted-foreground: 210 14% 40%;
+
+    /* Soft Aqua - Accent/hover states */
+    --accent: 176 64% 66%;
+    --accent-foreground: 212 56% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Blue-Gray - Borders, dividers */
+    --border: 210 21% 31%;
+    --input: 210 18% 92%;
+    --input-background: 0 0% 98%;
+    --ring: 179 66% 47%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar - light gray #F9FAFB */
+    --sidebar-background: 220 14% 98%;
+    --sidebar-foreground: 0 0% 12%;
+    --sidebar-primary: 179 66% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 94%;
+    --sidebar-accent-foreground: 0 0% 12%;
+    --sidebar-border: 210 20% 92%;
+    --sidebar-ring: 179 66% 47%;
+
+    /* Custom True North tokens */
+    --navy: 212 56% 10%;
+    --navy-foreground: 0 0% 100%;
+    --teal: 179 66% 47%;
+    --teal-foreground: 0 0% 100%;
+    --charcoal: 0 0% 12%;
+    --soft-aqua: 176 64% 66%;
+    --blue-gray: 210 21% 31%;
+    --light-slate: 207 20% 84%;
+    --mint-glow: 168 83% 78%;
+
+    /* Chart colors */
+    --chart-1: 179 66% 47%;
+    --chart-2: 176 64% 66%;
+    --chart-3: 210 21% 31%;
+    --chart-4: 168 83% 78%;
+    --chart-5: 207 20% 84%;
+
+    /* Login / landing page background (gradient) */
+    --login-page-bg: linear-gradient(
+      to bottom right,
+      hsl(var(--navy)),
+      hsl(var(--navy)),
+      hsl(var(--primary) / 0.4)
+    );
+
+    /* Typography: Headings (Lexend/Montserrat), Body (Inter/Open Sans), Callouts (Lexend ExtraLight/Inter Light) */
+    --font-heading: "Lexend", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+    --font-subheading: "Montserrat", "Inter", ui-sans-serif, system-ui,
+      sans-serif;
+    --font-body: "Inter", "Open Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-callout: "Lexend", "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  /* Subheadings: Montserrat Medium / Inter SemiBold */
+  .font-subheading {
+    font-family: var(--font-subheading);
+  }
+
+  /* Callouts: Lexend ExtraLight or Inter Light */
+  .font-callout {
+    font-family: var(--font-callout);
+    font-weight: 200;
+  }
+}
+
+/* Login / landing page uses theme gradient */
+.login-page-bg {
+  background: var(--login-page-bg);
+}
+
+/* Lyra Ambient Glow Animation */
+@keyframes lyra-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px hsl(var(--mint-glow) / 0.3),
+      0 0 40px hsl(var(--mint-glow) / 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(var(--mint-glow) / 0.5),
+      0 0 60px hsl(var(--mint-glow) / 0.2);
+  }
+}
+
+@keyframes lyra-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes float-particle {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) translateX(20px);
+    opacity: 0;
+  }
+}
+
+.lyra-glow {
+  animation: lyra-pulse 2s ease-in-out infinite;
+}
+
+.lyra-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--mint-glow) / 0.3) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: lyra-shimmer 2s linear infinite;
+}
+
+.lyra-processing {
+  position: relative;
+  overflow: hidden;
+}
+
+.lyra-processing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--mint-glow) / 0.2) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: lyra-shimmer 1.5s linear infinite;
+}
